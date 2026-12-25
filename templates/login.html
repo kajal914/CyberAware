@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Log In{% endblock %}
+{% block content %}
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">// welcome back</span>
+      <h1>Log In</h1>
+      <p>Log in to track your quiz history and see your progress on your dashboard.</p>
+    </div>
+
+    <div class="form-panel">
+      <form method="POST" action="{{ url_for('login') }}">
+        <div class="field">
+          <label for="identifier">Username or email</label>
+          <input type="text" id="identifier" name="identifier" required maxlength="160" autofocus>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" required maxlength="128">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Log in</button>
+      </form>
+      <p style="margin-top: 18px; font-size: 14px;">
+        Don't have an account?
+        <a href="{{ url_for('register') }}" style="color: var(--cyan-400);">Sign up</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

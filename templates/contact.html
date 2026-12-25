@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Contact{% endblock %}
+{% block content %}
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">// get in touch</span>
+      <h1>Contact &amp; Report</h1>
+      <p>
+        Send feedback about the site, or use this as a demo "report a
+        crime" form. For real incidents, also use the official contacts on
+        the <a href="{{ url_for('resources') }}" style="color: var(--cyan-400);">Resources</a> page.
+      </p>
+    </div>
+
+    {% if reported %}
+    <div class="form-panel" style="border: 1px solid var(--cyan-400); margin-bottom: 24px;">
+      <div class="section-head" style="text-align: left;">
+        <span class="eyebrow">// next step</span>
+        <h2 style="margin-top: 4px;">Report this to the police now</h2>
+        <p>
+          Your message is saved here on CyberAware, but this site cannot take
+          police action. For it to actually be investigated, file it on
+          <strong>India's National Cyber Crime Reporting Portal</strong> —
+          the official government platform run by the Ministry of Home
+          Affairs.
+        </p>
+      </div>
+      <a
+        href="https://cybercrime.gov.in"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-primary btn-block"
+      >
+        Report on cybercrime.gov.in&nbsp;↗
+      </a>
+      <p style="margin-top: 12px; font-size: 0.9em;">
+        In immediate danger or financial fraud in progress? Also call the
+        <strong>1930</strong> Cyber Crime Helpline right away.
+      </p>
+    </div>
+    {% endif %}
+
+    <div class="form-panel">
+      <form method="POST" action="{{ url_for('contact') }}">
+        <div class="field">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required maxlength="120">
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required maxlength="160">
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" required maxlength="2000" placeholder="Describe your feedback, question, or what happened..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Send message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

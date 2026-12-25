@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Interactive{% endblock %}
+{% block content %}
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">// learn by doing</span>
+      <h1>Interactive training</h1>
+      <p>Two ways to practice: click through real-looking scam screenshots to
+      find the red flags, or watch a 60-second video lesson with a couple of
+      questions along the way.</p>
+    </div>
+
+    <div class="stats-grid" style="grid-template-columns: repeat(2, 1fr); margin-bottom: 48px;">
+      <div class="stat-cell">
+        <div class="stat-value">{{ photo_done|length }}/{{ photos|length }}</div>
+        <div class="stat-label">Photo challenges solved</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-value">{{ video_done|length }}/{{ videos|length }}</div>
+        <div class="stat-label">Video lessons finished</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">// spot the red flags</span>
+      <h2>Photo scenarios</h2>
+      <p>Click every part of the image that's a warning sign. Miss one and
+      we'll point you toward it.</p>
+    </div>
+
+    <div class="card-grid">
+      {% for p in photos %}
+      <a class="card interactive-card" href="{{ url_for('interactive_photo', slug=p.slug) }}">
+        <div class="interactive-thumb">
+          <img src="{{ url_for('static', filename=p.image) }}" alt="" loading="lazy">
+          {% if p.slug in photo_done %}
+          <span class="badge badge-correct interactive-check">✓ Solved</span>
+          {% endif %}
+        </div>
+        <h3>{{ p.title }}</h3>
+        <p class="card-summary">{{ p.blurb }}</p>
+        <span class="badge">{{ p.difficulty }} · {{ p.hotspots|length }} flags</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">// watch &amp; answer</span>
+      <h2>Video lessons</h2>
+      <p>Short videos that pause for a quick question, so you can check
+      you've actually got it before moving on.</p>
+    </div>
+
+    <div class="card-grid">
+      {% for v in videos %}
+      <a class="card interactive-card" href="{{ url_for('interactive_video', slug=v.slug) }}">
+        <div class="interactive-thumb interactive-thumb-video">
+          <img src="{{ url_for('static', filename=v.files.poster) }}" alt="" loading="lazy">
+          <span class="play-badge" aria-hidden="true">▶</span>
+          {% if v.slug in video_done %}
+          <span class="badge badge-correct interactive-check">✓ Done</span>
+          {% endif %}
+        </div>
+        <h3>{{ v.title }}</h3>
+        <p class="card-summary">{{ v.blurb }}</p>
+        <span class="badge">{{ v.level }} · {{ (v.duration // 60) }}:{{ '%02d' % (v.duration % 60) }} · {{ v.checkpoints|length }} question{{ 's' if v.checkpoints|length != 1 }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

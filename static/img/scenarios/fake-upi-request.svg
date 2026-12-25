@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 660" font-family="Arial, Helvetica, sans-serif">
+  <rect width="560" height="660" fill="#e9edf2"/>
+  <rect x="90" y="10" width="380" height="640" rx="40" fill="#1b2430"/>
+  <rect x="102" y="24" width="356" height="612" rx="28" fill="#f6f7f9"/>
+  <path d="M102 86V52a28 28 0 0 1 28-28h300a28 28 0 0 1 28 28v34z" fill="#0f766e"/>
+  <text x="280" y="64" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">Approve request</text>
+
+  <circle cx="142" cy="130" r="24" fill="#c9d1da"/>
+  <text x="142" y="138" text-anchor="middle" font-size="22" font-weight="700" fill="#5b6675">R</text>
+  <text x="180" y="126" font-size="17" font-weight="700" fill="#1b2430">Rohan Kumar</text>
+  <text x="180" y="146" font-size="13" fill="#5b6675">rohan.kr8842@upi</text>
+  <g id="u-unknown">
+    <rect x="124" y="166" width="250" height="24" rx="12" fill="#fff4dd" stroke="#f2a33e"/>
+    <text x="139" y="183" font-size="12" font-weight="700" fill="#8a5a00">First-time payee - not in your contacts</text>
+  </g>
+
+  <text x="280" y="246" text-anchor="middle" font-size="38" font-weight="700" fill="#1b2430">Rs. 5,000</text>
+  <text id="u-type" x="280" y="274" text-anchor="middle" font-size="13" fill="#3b4656">Collect request: Rs. 5,000 will be debited from you</text>
+
+  <g id="u-note">
+    <rect x="126" y="292" width="308" height="40" rx="8" fill="#ffffff" stroke="#d5dbe3"/>
+    <text x="140" y="317" font-size="13" fill="#1b2430">Note: Approve to RECEIVE your payment</text>
+  </g>
+
+  <text id="u-timer" x="280" y="358" text-anchor="middle" font-size="13" font-weight="700" fill="#b3261e">Request expires in 04:12</text>
+
+  <g id="u-pin">
+    <text x="280" y="394" text-anchor="middle" font-size="15" font-weight="700" fill="#1b2430">Enter UPI PIN to receive money</text>
+    <circle cx="240" cy="414" r="6" fill="#c9d1da"/><circle cx="264" cy="414" r="6" fill="#c9d1da"/>
+    <circle cx="288" cy="414" r="6" fill="#c9d1da"/><circle cx="312" cy="414" r="6" fill="#c9d1da"/>
+  </g>
+
+  <g font-size="20" fill="#1b2430" text-anchor="middle">
+    <g fill="#ffffff" stroke="#e1e6ec">
+      <rect x="126" y="438" width="96" height="38" rx="6"/><rect x="232" y="438" width="96" height="38" rx="6"/><rect x="338" y="438" width="96" height="38" rx="6"/>
+      <rect x="126" y="484" width="96" height="38" rx="6"/><rect x="232" y="484" width="96" height="38" rx="6"/><rect x="338" y="484" width="96" height="38" rx="6"/>
+      <rect x="126" y="530" width="96" height="38" rx="6"/><rect x="232" y="530" width="96" height="38" rx="6"/><rect x="338" y="530" width="96" height="38" rx="6"/>
+      <rect x="232" y="576" width="96" height="38" rx="6"/>
+    </g>
+    <text x="174" y="465">1</text><text x="280" y="465">2</text><text x="386" y="465">3</text>
+    <text x="174" y="511">4</text><text x="280" y="511">5</text><text x="386" y="511">6</text>
+    <text x="174" y="557">7</text><text x="280" y="557">8</text><text x="386" y="557">9</text>
+    <text x="280" y="603">0</text>
+  </g>
+</svg>

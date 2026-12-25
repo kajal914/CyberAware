@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+{% block title %}Cyber Safety Quiz{% endblock %}
+{% block content %}
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">// test yourself</span>
+      <h1>Cyber Safety Quiz</h1>
+      <p>Five questions, instant scoring, and an explanation for every
+      answer. Score 80% or higher to unlock a completion certificate.</p>
+    </div>
+
+    <div id="quizIntro">
+      {% if current_user %}
+        <p style="font-size: 14px;">Taking this quiz as <strong style="color: var(--text-primary);">{{ current_user.username }}</strong>. Your result will be saved to your <a href="{{ url_for('dashboard') }}" style="color: var(--cyan-400);">dashboard</a>.</p>
+      {% else %}
+        <div class="quiz-name-field">
+          <label for="participantName">Your name (for the certificate)</label>
+          <input type="text" id="participantName" placeholder="e.g. Aisha Rahman" maxlength="80">
+        </div>
+        <p style="font-size: 13px; color: var(--text-muted);"><a href="{{ url_for('login') }}" style="color: var(--cyan-400);">Log in</a> to save your results to a dashboard.</p>
+      {% endif %}
+      <button class="btn btn-primary" id="startQuizBtn">Start quiz</button>
+    </div>
+
+    <div id="quizArea" style="display:none;">
+      <div class="quiz-progress" id="quizProgress"></div>
+      <form id="quizForm">
+        {% for q in questions %}
+        <div class="quiz-card" data-qid="{{ q.id }}">
+          <h3>{{ loop.index }}. {{ q.question }}</h3>
+          <div class="quiz-options">
+            <label class="quiz-option">
+              <input type="radio" name="q{{ q.id }}" value="A"> {{ q.option_a }}
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="q{{ q.id }}" value="B"> {{ q.option_b }}
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="q{{ q.id }}" value="C"> {{ q.option_c }}
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="q{{ q.id }}" value="D"> {{ q.option_d }}
+            </label>
+          </div>
+          <div class="quiz-explain"></div>
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary btn-block" id="submitQuizBtn">Submit answers</button>
+      </form>
+    </div>
+
+    <div class="result-card" id="resultCard">
+      <div class="result-score" id="resultScore"></div>
+      <div class="result-tier" id="resultTier"></div>
+      <p id="resultSummary" style="margin-top: 16px;"></p>
+      <button class="btn btn-secondary" id="retakeBtn">Retake quiz</button>
+
+      <div class="certificate" id="certificate" style="display:none;">
+        <div class="cert-label">CERTIFICATE OF COMPLETION</div>
+        <div class="cert-name" id="certName"></div>
+        <div class="cert-detail">has completed the CyberAware Cyber Safety Quiz</div>
+        <div class="cert-detail" id="certScore" style="margin-top:8px;"></div>
+        <div class="cert-detail" id="certDate" style="margin-top:4px; color: var(--text-muted);"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+  const startBtn = document.getElementById("startQuizBtn");
+  const quizIntro = document.getElementById("quizIntro");
+  const quizArea = document.getElementById("quizArea");
+  const quizForm = document.getElementById("quizForm");
+  const resultCard = document.getElementById("resultCard");
+  const retakeBtn = document.getElementById("retakeBtn");
+  const participantNameInput = document.getElementById("participantName");
+  const quizProgress = document.getElementById("quizProgress");
+
+  const totalQuestions = document.querySelectorAll(".quiz-card").length;
+
+  function updateProgress() {
+    const answered = document.querySelectorAll(
+      '.quiz-card input[type="radio"]:checked'
+    ).length;
+    quizProgress.textContent = `${answered} / ${totalQuestions} answered`;
+  }
+
+  quizForm.addEventListener("change", updateProgress);
+
+  startBtn.addEventListener("click", function () {
+    quizIntro.style.display = "none";
+    quizArea.style.display = "block";
+    updateProgress();
+    quizArea.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  quizForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const cards = document.querySelectorAll(".quiz-card");
+    const answers = {};
+    let unanswered = 0;
+
+    cards.forEach(function (card) {
+      const qid = card.getAttribute("data-qid");
+      const checked = card.querySelector('input[type="radio"]:checked');
+      if (checked) {
+        answers[qid] = checked.value;
+      } else {
+        unanswered += 1;
+      }
+    });
+
+    if (unanswered > 0) {
+      alert("Please answer every question before submitting (" + unanswered + " left).");
+      return;
+    }
+
+    const name = (participantNameInput && participantNameInput.value.trim()) || "Anonymous";
+
+    fetch("{{ url_for('quiz_submit') }}", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ answers: answers, name: name }),
+    })
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        // Show correctness inline on each card
+        data.breakdown.forEach(function (b) {
+          const card = document.querySelector(
+            '.quiz-card[data-qid="' + b.question_id + '"]'
+          );
+          if (!card) return;
+          const options = card.querySelectorAll(".quiz-option");
+          options.forEach(function (opt) {
+            const input = opt.querySelector("input");
+            if (input.value === b.correct) {
+              opt.classList.add("correct");
+            } else if (input.value === b.submitted && !b.is_correct) {
+              opt.classList.add("incorrect");
+            }
+            input.disabled = true;
+          });
+          const explainBox = card.querySelector(".quiz-explain");
+          explainBox.textContent = b.explanation;
+          explainBox.style.display = "block";
+        });
+
+        document.getElementById("submitQuizBtn").style.display = "none";
+
+        resultCard.style.display = "block";
+        document.getElementById("resultScore").textContent =
+          data.score + " / " + data.total;
+        document.getElementById("resultTier").textContent = data.tier;
+        document.getElementById("resultSummary").textContent =
+          "You scored " + data.percentage + "%. Review the explanations above to sharpen any weak spots.";
+
+        if (data.percentage >= 80) {
+          const cert = document.getElementById("certificate");
+          cert.style.display = "block";
+          document.getElementById("certName").textContent = data.name;
+          document.getElementById("certScore").textContent =
+            "Score: " + data.score + " / " + data.total + " (" + data.percentage + "%)";
+          document.getElementById("certDate").textContent =
+            new Date().toLocaleDateString(undefined, {
+              year: "numeric", month: "long", day: "numeric"
+            });
+        }
+
+        resultCard.scrollIntoView({ behavior: "smooth", block: "start" });
+      })
+      .catch(function () {
+        alert("Something went wrong submitting the quiz. Please try again.");
+      });
+  });
+
+  retakeBtn.addEventListener("click", function () {
+    window.location.reload();
+  });
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Prevention Tips{% endblock %}
+{% block content %}
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">// build the habits</span>
+      <h1>Prevention Tips</h1>
+      <p>None of these require deep technical knowledge. Most take under a
+      minute to set up and meaningfully lower your risk.</p>
+    </div>
+
+    <div class="checklist">
+      <div class="check-item">
+        <span class="mark">✓</span>
+        <div>
+          <h4>Use a unique password for every important account</h4>
+          <p>Reused passwords mean one breach compromises everything. A password manager makes this painless.</p>
+        </div>
+      </div>
+      <div class="check-item">
+        <span class="mark">✓</span>
+        <div>
+          <h4>Turn on two-factor authentication (2FA)</h4>
+          <p>Prioritize email, banking, and social accounts first — email resets almost everything else.</p>
+        </div>
+      </div>
+      <div class="check-item">
+        <span class="mark">✓</span>
+        <div>
+          <h4>Pause before clicking, especially under urgency</h4>
+          <p>Scams rely on rushing you. If a message pressures immediate action, verify it through a separate, known channel first.</p>
+        </div>
+      </div>
+      <div class="check-item">
+        <span class="mark">✓</span>
+        <div>
+          <h4>Check the sender and the link, not just the message</h4>
+          <p>Hover over links before clicking, and check the actual sending address, not just the display name.</p>
+        </div>
+      </div>
+      <div class="check-item">
+        <span class="mark">✓</span>
+        <div>
+          <h4>Keep software and apps updated</h4>
+          <p>Updates frequently patch the exact vulnerabilities ransomware and other malware rely on.</p>
+        </div>
+      </div>
+      <div class="check-item">
+        <span class="mark">✓</span>
+        <div>
+          <h4>Back up important files somewhere offline or separate</h4>
+          <p>A recent backup is the single best defense against ransomware — it removes the leverage entirely.</p>
+        </div>
+      </div>
+      <div class="check-item">
+        <span class="mark">✓</span>
+        <div>
+          <h4>Limit what you share publicly</h4>
+          <p>Birthdates, pet names, and school names are common security-question answers — and identity-theft fuel.</p>
+        </div>
+      </div>
+      <div class="check-item">
+        <span class="mark">✓</span>
+        <div>
+          <h4>Be cautious on public Wi-Fi</h4>
+          <p>Avoid banking or entering passwords on open networks, or use a trusted VPN.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">// check your own</span>
+      <h2>Password strength checker</h2>
+      <p>Try a password idea below (nothing is stored or sent anywhere — this runs entirely in your browser).</p>
+    </div>
+    <a href="{{ url_for('password_check_page') }}" class="btn btn-primary">Open password checker →</a>
+  </div>
+</section>
+
+{% endblock %}

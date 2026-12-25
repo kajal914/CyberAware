@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Types of Cybercrime{% endblock %}
+{% block content %}
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">// know the threats</span>
+      <h1>Types of Cybercrime</h1>
+      <p>Six of the most common categories, what they look like in
+      practice, and the warning signs that give them away.</p>
+    </div>
+
+    <form class="search-bar" method="get" action="{{ url_for('types') }}">
+      <input
+        type="text"
+        name="q"
+        value="{{ query }}"
+        placeholder="Search, e.g. 'ransomware' or 'password'"
+        aria-label="Search cybercrime topics"
+      >
+      <button class="btn btn-secondary" type="submit">Search</button>
+    </form>
+
+    {% if query and not crimes %}
+      <p>No topics matched "{{ query }}". <a href="{{ url_for('types') }}" style="color: var(--cyan-400);">Clear search</a></p>
+    {% endif %}
+
+    <div class="card-grid">
+      {% for c in crimes %}
+      <div class="card" id="{{ c.slug }}">
+        <h3>{{ c.name }}</h3>
+        <p class="card-summary">{{ c.summary }}</p>
+        <p>{{ c.detail }}</p>
+        <ul class="crime-signs">
+          {% for sign in c.signs %}
+          <li>{{ sign }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% from "admin/_tabs.html" import tabs %}
+{% block title %}Admin{% endblock %}
+{% block content %}
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">// admin</span>
+      <h1>Admin overview</h1>
+      <p>Manage quiz questions, review submitted messages, and keep an eye on site activity.</p>
+    </div>
+
+    {{ tabs('overview') }}
+
+    <div class="stats-grid" style="grid-template-columns: repeat(5, 1fr); margin-bottom: 48px;">
+      <div class="stat-cell">
+        <div class="stat-value">{{ counts.users }}</div>
+        <div class="stat-label">Users</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-value">{{ counts.messages }}</div>
+        <div class="stat-label">Messages</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-value">{{ counts.questions }}</div>
+        <div class="stat-label">Quiz questions</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-value">{{ counts.attempts }}</div>
+        <div class="stat-label">Quiz attempts</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-value">{{ counts.avg_score if counts.avg_score is not none else '—' }}{{ '%' if counts.avg_score is not none }}</div>
+        <div class="stat-label">Avg. score</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">// latest</span>
+      <h2>Recent messages</h2>
+    </div>
+    {% if recent_messages %}
+    <table class="contact-table">
+      <thead><tr><th>From</th><th>Message</th><th>Received</th></tr></thead>
+      <tbody>
+        {% for m in recent_messages %}
+        <tr>
+          <td>{{ m.name }}<br><span style="color: var(--text-muted); font-size: 12.5px;">{{ m.email }}</span></td>
+          <td class="cell-truncate">{{ m.message }}</td>
+          <td>{{ m.created_at.split('T')[0] }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p style="margin-top: 16px;"><a href="{{ url_for('admin_messages') }}" style="color: var(--cyan-400);">View all messages →</a></p>
+    {% else %}
+    <div class="empty-state">No messages yet.</div>
+    {% endif %}
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">// latest</span>
+      <h2>Recent quiz attempts</h2>
+    </div>
+    {% if recent_results %}
+    <table class="contact-table">
+      <thead><tr><th>Participant</th><th>Score</th><th>Taken</th></tr></thead>
+      <tbody>
+        {% for r in recent_results %}
+        <tr>
+          <td>{{ r.participant_name }}</td>
+          <td>{{ r.score }} / {{ r.total }}</td>
+          <td>{{ r.taken_at.split('T')[0] }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p style="margin-top: 16px;"><a href="{{ url_for('admin_results') }}" style="color: var(--cyan-400);">View all results →</a></p>
+    {% else %}
+    <div class="empty-state">No quiz attempts yet.</div>
+    {% endif %}
+  </div>
+</section>
+
+{% endblock %}

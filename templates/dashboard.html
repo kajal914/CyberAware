@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">// your account</span>
+      <h1>Welcome back, {{ user.username }}.</h1>
+      <p>Here's your cyber safety quiz progress so far.</p>
+    </div>
+
+    <div class="stats-grid" style="grid-template-columns: repeat(3, 1fr); margin-bottom: 48px;">
+      <div class="stat-cell">
+        <div class="stat-value">{{ attempt_count }}</div>
+        <div class="stat-label">Quiz attempts</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-value">{{ best_pct if best_pct is not none else '—' }}{{ '%' if best_pct is not none }}</div>
+        <div class="stat-label">Best score</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-value">{{ avg_pct if avg_pct is not none else '—' }}{{ '%' if avg_pct is not none }}</div>
+        <div class="stat-label">Average score</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">// history</span>
+      <h2>Recent attempts</h2>
+    </div>
+
+    {% if attempts %}
+    <table class="contact-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Score</th>
+          <th>Percentage</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for a in attempts %}
+        <tr>
+          <td>{{ a.taken_at.split('T')[0] }}</td>
+          <td>{{ a.score }} / {{ a.total }}</td>
+          <td>{{ a.percentage }}%</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="card">
+      <h3>No attempts yet</h3>
+      <p class="card-summary">Take the quiz to start building your progress history.</p>
+      <a href="{{ url_for('quiz') }}" class="btn btn-primary">Take the quiz →</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{% if attempts %}
+<section>
+  <div class="wrap">
+    <a href="{{ url_for('quiz') }}" class="btn btn-secondary">Retake the quiz</a>
+  </div>
+</section>
+{% endif %}
+
+{% endblock %}

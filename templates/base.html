@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}CyberAware{% endblock %} · CyberAware</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="{{ url_for('home') }}">
+      <span class="brand-mark" aria-hidden="true">&gt;_</span>
+      <span class="brand-text">CyberAware</span>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="primary-nav" id="primaryNav">
+      <a href="{{ url_for('home') }}" class="{{ 'is-active' if active == 'home' }}">Home</a>
+      <a href="{{ url_for('about') }}" class="{{ 'is-active' if active == 'about' }}">About</a>
+      <a href="{{ url_for('types') }}" class="{{ 'is-active' if active == 'types' }}">Types</a>
+      <a href="{{ url_for('prevention') }}" class="{{ 'is-active' if active == 'prevention' }}">Prevention</a>
+      <a href="{{ url_for('interactive_hub') }}" class="{{ 'is-active' if active == 'interactive' }}">Interactive</a>
+      <a href="{{ url_for('quiz') }}" class="{{ 'is-active' if active == 'quiz' }}">Quiz</a>
+      <a href="{{ url_for('resources') }}" class="{{ 'is-active' if active == 'resources' }}">Resources</a>
+      <a href="{{ url_for('news') }}" class="{{ 'is-active' if active == 'news' }}">News</a>
+      <a href="{{ url_for('contact') }}" class="{{ 'is-active' if active == 'contact' }}">Contact</a>
+      {% if current_user %}
+      <a href="{{ url_for('dashboard') }}" class="{{ 'is-active' if active == 'dashboard' }}">Dashboard</a>
+      {% endif %}
+      {% if current_user and current_user.role == 'admin' %}
+      <a href="{{ url_for('admin_dashboard') }}" class="{{ 'is-active' if active == 'admin' }}">Admin</a>
+      {% endif %}
+    </nav>
+
+    <div class="header-actions">
+      {% if current_user %}
+        <span class="user-pill">{{ current_user.username }}{% if current_user.role == 'admin' %} · admin{% endif %}</span>
+        <a href="{{ url_for('logout') }}" class="btn btn-secondary btn-small">Log out</a>
+      {% else %}
+        <a href="{{ url_for('login') }}" class="btn btn-secondary btn-small {{ 'is-active' if active == 'login' }}">Log in</a>
+        <a href="{{ url_for('register') }}" class="btn btn-primary btn-small {{ 'is-active' if active == 'register' }}">Sign up</a>
+      {% endif %}
+      <button class="theme-toggle" id="themeToggle" aria-label="Switch color theme">
+        <span class="theme-icon" id="themeIcon">◐</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <div class="flash-stack">
+        {% for message in messages %}
+          <div class="flash-item">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true">&gt;_</span> CyberAware
+      <p>A student awareness project on cybercrime prevention. Not a substitute for professional security or legal advice.</p>
+    </div>
+    <div class="footer-links">
+      <div>
+        <h4>Learn</h4>
+        <a href="{{ url_for('types') }}">Types of Cybercrime</a>
+        <a href="{{ url_for('prevention') }}">Prevention Tips</a>
+        <a href="{{ url_for('quiz') }}">Take the Quiz</a>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <a href="{{ url_for('resources') }}">Resources &amp; FAQ</a>
+        <a href="{{ url_for('contact') }}">Contact / Report</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 CyberAware — Academic demo project.</div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block scripts %}{% endblock %}
+
+<div id="assistantWidget" class="assistant-widget">
+  <button id="assistantToggle" class="assistant-toggle" aria-label="Open Cyber Assistant" aria-expanded="false">
+    <span class="assistant-toggle-icon">🛡</span>
+  </button>
+
+  <div id="assistantPanel" class="assistant-panel" hidden>
+    <div class="assistant-header">
+      <span class="assistant-title"><span aria-hidden="true">🛡</span> AI Cyber Assistant</span>
+      <button id="assistantClose" class="assistant-close" aria-label="Close assistant">✕</button>
+    </div>
+    <div id="assistantMessages" class="assistant-messages">
+      <div class="assistant-msg assistant-msg-bot">
+        Hi! I'm the CyberAware assistant. Ask me about phishing, passwords,
+        scams, or how to report a cybercrime.
+      </div>
+    </div>
+    <form id="assistantForm" class="assistant-form">
+      <input
+        type="text"
+        id="assistantInput"
+        class="assistant-input"
+        placeholder="Ask about cyber safety…"
+        maxlength="1000"
+        autocomplete="off"
+        aria-label="Message the cyber assistant"
+      >
+      <button type="submit" class="btn btn-primary assistant-send">Send</button>
+    </form>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/assistant.js') }}"></script>
+</body>
+</html>

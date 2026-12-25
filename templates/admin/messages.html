@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% from "admin/_tabs.html" import tabs %}
+{% block title %}Admin · Messages{% endblock %}
+{% block content %}
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">// admin</span>
+      <h1>Contact messages</h1>
+      <p>Everything submitted through the site's contact/report form.</p>
+    </div>
+
+    {{ tabs('messages') }}
+
+    {% if messages %}
+    <table class="contact-table">
+      <thead>
+        <tr><th>Name</th><th>Email</th><th>Message</th><th>Received</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for m in messages %}
+        <tr>
+          <td>{{ m.name }}</td>
+          <td>{{ m.email }}</td>
+          <td style="max-width: 380px; white-space: pre-wrap;">{{ m.message }}</td>
+          <td>{{ m.created_at.split('T')[0] }}</td>
+          <td>
+            <form method="POST" action="{{ url_for('admin_delete_message', message_id=m.id) }}" onsubmit="return confirm('Delete this message?');">
+              <button type="submit" class="btn btn-danger btn-small">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">No messages yet.</div>
+    {% endif %}
+  </div>
+</section>
+
+{% endblock %}

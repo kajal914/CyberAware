@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="hero-kicker">CYBERCRIME AWARENESS &amp; PREVENTION PORTAL</div>
+      <h1>Learn how attacks happen — before they happen to you.</h1>
+      <p class="lede">
+        CyberAware breaks down the most common forms of cybercrime in plain
+        language, gives you practical habits that actually reduce risk, and
+        tests what you've learned with a short interactive quiz.
+      </p>
+      <div class="hero-actions">
+        <a href="{{ url_for('quiz') }}" class="btn btn-primary">Take the quiz</a>
+        <a href="{{ url_for('types') }}" class="btn btn-secondary">Browse cybercrime types</a>
+      </div>
+    </div>
+
+    <div class="terminal" aria-hidden="true">
+      <div class="terminal-bar"><span></span><span></span><span></span></div>
+      <div class="terminal-body">
+        <div><span class="prompt">$</span> scan --inbox</div>
+        <div><span class="warn">⚠ 1 suspicious sender detected</span></div>
+        <div><span class="prompt">$</span> check-link https://your-bank.example</div>
+        <div><span class="warn">⚠ domain does not match known bank</span></div>
+        <div><span class="prompt">$</span> enable 2fa --account primary</div>
+        <div><span class="ok">✓ two-factor authentication enabled</span></div>
+        <div><span class="prompt">$</span> <span class="cursor"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">// why it matters</span>
+      <h2>Cybercrime isn't rare — it's routine.</h2>
+      <p>Most people will encounter a phishing attempt, a scam message, or a
+      breached account at some point. A few consistent habits close most of
+      the gap between "target" and "unaffected."</p>
+    </div>
+
+    <div class="stats-grid">
+      {% for s in stats %}
+      <div class="stat-cell">
+        <div class="stat-value">{{ s.value }}</div>
+        <div class="stat-label">{{ s.label }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">// start here</span>
+      <h2>Three ways to get oriented</h2>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <h3>Know the threats</h3>
+        <p class="card-summary">Phishing, ransomware, identity theft, cyberbullying, online fraud, and data breaches — what each one actually looks like.</p>
+        <a href="{{ url_for('types') }}" class="btn btn-secondary">View types →</a>
+      </div>
+      <div class="card">
+        <h3>Build the habits</h3>
+        <p class="card-summary">Password hygiene, safe browsing, and account settings that meaningfully cut your risk — no jargon.</p>
+        <a href="{{ url_for('prevention') }}" class="btn btn-secondary">See prevention tips →</a>
+      </div>
+      <div class="card">
+        <h3>Test yourself</h3>
+        <p class="card-summary">A short, scored quiz with explanations, so you can see exactly where your instincts need sharpening.</p>
+        <a href="{{ url_for('quiz') }}" class="btn btn-secondary">Start the quiz →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

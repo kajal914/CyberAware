@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 640" font-family="Arial, Helvetica, sans-serif">
+  <rect width="560" height="640" fill="#e9edf2"/>
+  <rect x="90" y="16" width="380" height="608" rx="40" fill="#1b2430"/>
+  <rect x="102" y="30" width="356" height="580" rx="28" fill="#f6f7f9"/>
+  <path d="M102 100V58a28 28 0 0 1 28-28h300a28 28 0 0 1 28 28v42z" fill="#ffffff"/>
+  <line x1="102" y1="100" x2="458" y2="100" stroke="#e1e6ec"/>
+  <path d="M130 66l-10 10 10 10" fill="none" stroke="#3b4656" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text id="s-sender" x="290" y="72" text-anchor="middle" font-size="17" font-weight="700" fill="#1b2430">+91 90000 12345</text>
+  <text x="290" y="90" text-anchor="middle" font-size="12" fill="#8a97a8">Text message</text>
+  <text x="280" y="126" text-anchor="middle" font-size="12" fill="#8a97a8">Today 2:47 PM</text>
+
+  <rect x="118" y="142" width="316" height="196" rx="16" fill="#e4e7ec"/>
+  <text id="s-generic" x="134" y="170" font-size="14" font-weight="700" fill="#1b2430">PARCEL ALERT: Your package is held</text>
+  <text x="134" y="194" font-size="14" fill="#1b2430">at the depot due to an unpaid</text>
+  <text id="s-fee" x="134" y="218" font-size="14" fill="#1b2430">customs fee of Rs. 49.</text>
+  <text id="s-urgent" x="134" y="242" font-size="14" fill="#1b2430">Pay within 3 hours to avoid return:</text>
+  <text id="s-link" x="134" y="270" font-size="14" fill="#1a5fd0" text-decoration="underline">http://bit.ly/parcel-fee-pay</text>
+  <text x="134" y="310" font-size="13" fill="#5b6675">Thank you, Delivery Team</text>
+
+  <rect x="118" y="354" width="258" height="46" rx="16" fill="#e4e7ec"/>
+  <text id="s-replyy" x="134" y="383" font-size="14" fill="#1b2430">Reply Y to activate the link</text>
+
+  <rect x="118" y="556" width="280" height="36" rx="18" fill="#ffffff" stroke="#d5dbe3"/>
+  <text x="138" y="579" font-size="13" fill="#9aa7b2">Text message</text>
+  <circle cx="428" cy="574" r="16" fill="#1a5fd0"/>
+  <path d="M421 574h14m-6-6l6 6-6 6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

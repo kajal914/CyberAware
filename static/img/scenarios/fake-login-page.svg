@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 620" font-family="Arial, Helvetica, sans-serif">
+  <rect width="800" height="620" fill="#f4f6f9"/>
+  <rect width="800" height="100" fill="#dfe4ea"/>
+  <path d="M16 38a8 8 0 0 1 8-8h180a8 8 0 0 1 8 8v20H16z" fill="#f4f6f9"/>
+  <text x="34" y="50" font-size="13" fill="#3b4656">Unity Trust Bank - Login</text>
+  <rect x="100" y="62" width="620" height="30" rx="15" fill="#ffffff" stroke="#c9d1da"/>
+  <text id="l-url" x="120" y="82" font-size="14" fill="#3b4656"><tspan fill="#c0392b" font-weight="700">Not secure</tspan><tspan fill="#8a97a8">  |  </tspan>http://unitytrust-login.secure-verify.co/signin</text>
+
+  <g id="l-timer">
+    <rect x="0" y="100" width="800" height="36" fill="#fdecea"/>
+    <text x="400" y="124" text-anchor="middle" font-size="14" font-weight="700" fill="#b3261e">Session expires in 02:59 - verify your account NOW or it will be locked</text>
+  </g>
+
+  <rect x="200" y="152" width="400" height="450" rx="10" fill="#ffffff" stroke="#d5dbe3"/>
+  <text id="l-heading" x="400" y="196" text-anchor="middle" font-size="21" font-weight="700" fill="#1b2430">Wellcome to Unity Trust Banking</text>
+
+  <g id="l-badge" transform="translate(-24 0)">
+    <circle cx="322" cy="217" r="8" fill="#2e9e5b"/>
+    <path d="M318 217l3 3 5-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="336" y="222" font-size="13" fill="#2e9e5b" font-weight="700">Verified &amp; Secured - 256-bit SSL</text>
+  </g>
+
+  <text x="232" y="254" font-size="12" fill="#5b6675">Username</text>
+  <rect x="232" y="260" width="336" height="34" rx="5" fill="#f4f6f9" stroke="#c9d1da"/>
+  <text x="232" y="312" font-size="12" fill="#5b6675">Password</text>
+  <rect x="232" y="318" width="336" height="34" rx="5" fill="#f4f6f9" stroke="#c9d1da"/>
+
+  <g id="l-sensitive">
+    <text x="232" y="370" font-size="12" fill="#5b6675">Debit Card Number</text>
+    <rect x="232" y="376" width="336" height="34" rx="5" fill="#f4f6f9" stroke="#c9d1da"/>
+    <text x="232" y="428" font-size="12" fill="#5b6675">ATM PIN</text>
+    <rect x="232" y="434" width="160" height="34" rx="5" fill="#f4f6f9" stroke="#c9d1da"/>
+    <text x="408" y="428" font-size="12" fill="#5b6675">OTP</text>
+    <rect x="408" y="434" width="160" height="34" rx="5" fill="#f4f6f9" stroke="#c9d1da"/>
+  </g>
+
+  <rect x="232" y="494" width="336" height="42" rx="6" fill="#1a5fd0"/>
+  <text x="400" y="521" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">LOGIN SECURELY</text>
+  <text x="400" y="566" text-anchor="middle" font-size="13" fill="#1a5fd0" text-decoration="underline">Forgot password?</text>
+</svg>

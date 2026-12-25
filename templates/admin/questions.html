@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% from "admin/_tabs.html" import tabs %}
+{% block title %}Admin · Quiz Questions{% endblock %}
+{% block content %}
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">// admin</span>
+      <h1>Quiz questions</h1>
+      <p>The question bank the quiz randomly draws 5 questions from.</p>
+    </div>
+
+    {{ tabs('questions') }}
+
+    <div style="margin-bottom: 24px;">
+      <a href="{{ url_for('admin_new_question') }}" class="btn btn-primary">+ Add question</a>
+    </div>
+
+    {% if questions %}
+    <table class="contact-table">
+      <thead>
+        <tr><th>Question</th><th>Correct</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for q in questions %}
+        <tr>
+          <td class="cell-truncate" style="max-width: 480px;">{{ q.question }}</td>
+          <td><span class="badge badge-correct">{{ q.correct_option }}</span></td>
+          <td>
+            <div class="table-actions">
+              <a href="{{ url_for('admin_edit_question', question_id=q.id) }}" class="btn btn-secondary btn-small">Edit</a>
+              <form method="POST" action="{{ url_for('admin_delete_question', question_id=q.id) }}" onsubmit="return confirm('Delete this question?');">
+                <button type="submit" class="btn btn-danger btn-small">Delete</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">No questions yet — add one to populate the quiz.</div>
+    {% endif %}
+  </div>
+</section>
+
+{% endblock %}

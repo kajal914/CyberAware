@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}{{ scenario.title }}{% endblock %}
+{% block content %}
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">// spot the red flags</span>
+      <h1>{{ scenario.title }}</h1>
+      <p>{{ scenario.blurb }} Click on the image wherever you spot a warning
+      sign — there {{ 'is' if scenario.hotspots|length == 1 else 'are' }}
+      {{ scenario.hotspots|length }} to find.</p>
+    </div>
+
+    <div class="game-layout">
+      <div class="game-image-col">
+        <div class="game-stage" id="gameStage"
+             data-slug="{{ scenario.slug }}"
+             data-vb-w="{{ scenario.size[0] }}"
+             data-vb-h="{{ scenario.size[1] }}"
+             data-debug="{{ '1' if debug else '0' }}">
+          <img src="{{ url_for('static', filename=scenario.image) }}"
+               alt="{{ scenario.alt }}" id="gameImage">
+          <div class="hotspot-layer" id="hotspotLayer">
+            {% for h in scenario.hotspots %}
+              {% set flag_num = loop.index %}
+              {% for r in h.rects %}
+              <button type="button" class="hotspot"
+                      data-id="{{ h.id }}"
+                      data-x="{{ (r[0] / scenario.size[0] * 100)|round(3) }}"
+                      data-y="{{ (r[1] / scenario.size[1] * 100)|round(3) }}"
+                      data-w="{{ (r[2] / scenario.size[0] * 100)|round(3) }}"
+                      data-h="{{ (r[3] / scenario.size[1] * 100)|round(3) }}"
+                      aria-label="Red flag {{ flag_num }}: {{ h.label }}"></button>
+              {% endfor %}
+            {% endfor %}
+          </div>
+        </div>
+        <p class="game-help-text">Not sure where to look? Use a hint below —
+        it'll cost you nothing but a little pride.</p>
+      </div>
+
+      <div class="game-panel">
+        <div class="game-score-row">
+          <span class="badge" id="gameScoreBadge">0 / {{ scenario.hotspots|length }} found</span>
+          <button type="button" class="btn btn-secondary btn-small" id="hintBtn">Show a hint</button>
+        </div>
+
+        <ol class="flag-list" id="flagList">
+          {% for h in scenario.hotspots %}
+          <li class="flag-item" id="flag-{{ h.id }}" data-id="{{ h.id }}">
+            <div class="flag-item-head">
+              <span class="flag-status" aria-hidden="true">○</span>
+              <span class="flag-label">{{ h.label }}</span>
+            </div>
+            <p class="flag-hint">{{ h.hint }}</p>
+            <p class="flag-explain" hidden>{{ h.explain }}</p>
+          </li>
+          {% endfor %}
+        </ol>
+
+        <div class="card game-complete-card" id="gameCompleteCard" hidden>
+          <h3>Nice work — you found every flag.</h3>
+          <p class="card-summary">Real messages like these count on you not
+          looking closely. Now you know what to check.</p>
+          <div class="game-nav-actions">
+            {% if next_slug %}
+            <a class="btn btn-primary" href="{{ url_for('interactive_photo', slug=next_slug) }}">Next scenario →</a>
+            {% else %}
+            <a class="btn btn-primary" href="{{ url_for('interactive_hub') }}">Back to Interactive →</a>
+            {% endif %}
+            <a class="btn btn-secondary" href="{{ url_for('interactive_hub') }}">All scenarios</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="game-pager">
+      {% if prev_slug %}
+      <a class="btn btn-secondary btn-small" href="{{ url_for('interactive_photo', slug=prev_slug) }}">← Previous</a>
+      {% else %}<span></span>{% endif %}
+      <a class="btn btn-secondary btn-small" href="{{ url_for('interactive_hub') }}">All scenarios</a>
+      {% if next_slug %}
+      <a class="btn btn-secondary btn-small" href="{{ url_for('interactive_photo', slug=next_slug) }}">Next →</a>
+      {% else %}<span></span>{% endif %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/photo-game.js') }}"></script>
+{% endblock %}

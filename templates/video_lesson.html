@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}{{ lesson.title }}{% endblock %}
+{% block content %}
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">// watch &amp; answer</span>
+      <h1>{{ lesson.title }}</h1>
+      <p>{{ lesson.blurb }} The video pauses at {{ lesson.checkpoints|length }}
+      point{{ 's' if lesson.checkpoints|length != 1 }} for a quick question —
+      answer to keep going.</p>
+    </div>
+
+    <div class="video-layout">
+      <div class="video-stage" id="videoStage" data-slug="{{ lesson.slug }}">
+        <video id="lessonVideo" poster="{{ url_for('static', filename=lesson.files.poster) }}" controls playsinline>
+          <source src="{{ url_for('static', filename=lesson.files.mp4) }}" type="video/mp4">
+          <source src="{{ url_for('static', filename=lesson.files.webm) }}" type="video/webm">
+        </video>
+
+        <div class="video-checkpoint-overlay" id="checkpointOverlay" hidden>
+          <div class="video-checkpoint-box">
+            <span class="eyebrow">// checkpoint</span>
+            <h3 id="cpQuestion"></h3>
+            <div class="cp-options" id="cpOptions"></div>
+            <p class="cp-explain" id="cpExplain" hidden></p>
+            <button type="button" class="btn btn-primary" id="cpContinueBtn" hidden>Continue video →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="video-panel">
+        <div class="game-score-row">
+          <span class="badge" id="videoProgressBadge">0 / {{ lesson.checkpoints|length }} answered</span>
+        </div>
+        <h3>What this lesson covers</h3>
+        <ol class="transcript-list">
+          {% for t in lesson.transcript %}
+          <li>
+            <strong>{{ t.title }}</strong>
+            <ul>
+              {% for b in t.bullets %}<li>{{ b }}</li>{% endfor %}
+            </ul>
+          </li>
+          {% endfor %}
+        </ol>
+
+        <div class="card game-complete-card" id="videoCompleteCard" hidden>
+          <h3>Lesson complete.</h3>
+          <p class="card-summary">You answered every checkpoint. Ready for the next one?</p>
+          <div class="game-nav-actions">
+            {% if next_slug %}
+            <a class="btn btn-primary" href="{{ url_for('interactive_video', slug=next_slug) }}">Next lesson →</a>
+            {% else %}
+            <a class="btn btn-primary" href="{{ url_for('interactive_hub') }}">Back to Interactive →</a>
+            {% endif %}
+            <a class="btn btn-secondary" href="{{ url_for('interactive_hub') }}">All lessons</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="game-pager">
+      {% if prev_slug %}
+      <a class="btn btn-secondary btn-small" href="{{ url_for('interactive_video', slug=prev_slug) }}">← Previous</a>
+      {% else %}<span></span>{% endif %}
+      <a class="btn btn-secondary btn-small" href="{{ url_for('interactive_hub') }}">All lessons</a>
+      {% if next_slug %}
+      <a class="btn btn-secondary btn-small" href="{{ url_for('interactive_video', slug=next_slug) }}">Next →</a>
+      {% else %}<span></span>{% endif %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+{% block scripts %}
+<script id="checkpointData" type="application/json">{{ lesson.checkpoints|tojson }}</script>
+<script src="{{ url_for('static', filename='js/video-lesson.js') }}"></script>
+{% endblock %}

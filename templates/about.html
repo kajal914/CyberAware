@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">// about this project</span>
+      <h1>Built to make cyber safety practical, not just theoretical.</h1>
+      <p>
+        CyberAware is an academic awareness portal designed to help everyday
+        internet users — students, families, and small-business owners —
+        understand common cybercrime tactics and adopt habits that actually
+        reduce risk. It combines a frontend, a Flask backend, and a database
+        to simulate a real-world awareness platform rather than a static
+        page of tips.
+      </p>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <h3>Purpose</h3>
+        <p>Translate security concepts most people find abstract — phishing,
+        ransomware, identity theft — into concrete, recognizable scenarios
+        and next steps.</p>
+      </div>
+      <div class="card">
+        <h3>Audience</h3>
+        <p>Anyone who uses email, messaging apps, or online banking. No
+        background in security or programming is assumed.</p>
+      </div>
+      <div class="card">
+        <h3>Approach</h3>
+        <p>Short, specific guidance over long policy documents — plus an
+        interactive quiz so understanding can be checked, not assumed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">// workshops &amp; seminars</span>
+      <h2>Awareness sessions</h2>
+      <p>
+        Alongside the site, periodic sessions cover the same material in a
+        live format — useful for classrooms, resident associations, or
+        workplace onboarding.
+      </p>
+    </div>
+
+    <div class="checklist">
+      <div class="check-item">
+        <span class="mark">01</span>
+        <div>
+          <h4>Spotting phishing &amp; scams</h4>
+          <p>A 45-minute walkthrough of real (redacted) phishing examples and how to verify a sender before you act.</p>
+        </div>
+      </div>
+      <div class="check-item">
+        <span class="mark">02</span>
+        <div>
+          <h4>Password &amp; account hygiene</h4>
+          <p>Setting up a password manager, enabling 2FA, and auditing which accounts share a password.</p>
+        </div>
+      </div>
+      <div class="check-item">
+        <span class="mark">03</span>
+        <div>
+          <h4>What to do after an incident</h4>
+          <p>A step-by-step response plan for a compromised account, a ransomware note, or suspected identity theft.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

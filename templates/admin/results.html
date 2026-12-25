@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "admin/_tabs.html" import tabs %}
+{% block title %}Admin · Quiz Results{% endblock %}
+{% block content %}
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">// admin</span>
+      <h1>Quiz results</h1>
+      <p>The most recent 200 quiz attempts, newest first.</p>
+    </div>
+
+    {{ tabs('results') }}
+
+    {% if results %}
+    <table class="contact-table">
+      <thead>
+        <tr><th>Participant</th><th>Score</th><th>Percentage</th><th>Taken</th></tr>
+      </thead>
+      <tbody>
+        {% for r in results %}
+        <tr>
+          <td>{{ r.participant_name }}{% if r.user_id %} <span style="color: var(--text-muted); font-size: 12px;">(registered)</span>{% endif %}</td>
+          <td>{{ r.score }} / {{ r.total }}</td>
+          <td>{{ ((r.score / r.total) * 100) | round | int if r.total else 0 }}%</td>
+          <td>{{ r.taken_at.split('T')[0] }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">No quiz attempts yet.</div>
+    {% endif %}
+  </div>
+</section>
+
+{% endblock %}

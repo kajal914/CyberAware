@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Resources{% endblock %}
+{% block content %}
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">// help &amp; reference</span>
+      <h1>Resources</h1>
+      <p>FAQs, where to report an incident, and tools to check your own
+      setup.</p>
+    </div>
+
+    <div class="card-grid" style="margin-bottom: 8px;">
+      <div class="card">
+        <h3>Password Checker</h3>
+        <p class="card-summary">Test how strong a password idea is, entirely in your browser.</p>
+        <a href="{{ url_for('password_check_page') }}" class="btn btn-secondary">Open tool →</a>
+      </div>
+      <div class="card">
+        <h3>Report a Crime</h3>
+        <p class="card-summary">Use the contact form to reach us, or the emergency contacts below for official reporting.</p>
+        <a href="{{ url_for('contact') }}" class="btn btn-secondary">Go to contact →</a>
+      </div>
+      <div class="card">
+        <h3>Prevention Checklist</h3>
+        <p class="card-summary">The eight habits that cover most common attack paths.</p>
+        <a href="{{ url_for('prevention') }}" class="btn btn-secondary">View checklist →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">// frequently asked</span>
+      <h2>FAQ</h2>
+    </div>
+    {% for f in faqs %}
+    <details class="faq-item">
+      <summary>{{ f.q }}</summary>
+      <p>{{ f.a }}</p>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">// report to authorities</span>
+      <h2>Emergency &amp; reporting contacts</h2>
+      <p>If you're a victim of cybercrime, report it to your local
+      authority in addition to the affected service provider.</p>
+    </div>
+
+    <table class="contact-table">
+      <thead>
+        <tr>
+          <th>Region</th>
+          <th>Organization</th>
+          <th>Contact</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in emergency_contacts %}
+        <tr>
+          <td>{{ c.region }}</td>
+          <td>{{ c.org }}</td>
+          <td>{{ c.contact }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+{% endblock %}
